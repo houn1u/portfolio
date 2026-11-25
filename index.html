@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#141513">
+  <meta name="description" content="刘鸿鲁的 Unity 游戏开发作品集，包含地牢实验室、方格迷宫、奥德赛和 Codex 协作案例。">
+  <title>刘鸿鲁 · 游戏开发作品集</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./portfolio.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">跳到内容</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span>刘鸿鲁</a>
+      <nav aria-label="主要导航">
+        <a href="#dungeon">主打项目</a>
+        <a href="#workflow">AI 协作</a>
+        <a href="#projects">其他作品</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="shell hero" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <p class="label">Unity 客户端开发</p>
+        <h1 id="page-title">游戏开发<span>作品集</span></h1>
+        <p class="intro">刘鸿鲁 · 西安交通大学软件工程</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#dungeon">看主打项目</a>
+          <a class="button secondary" href="#workflow">看 AI 协作</a>
+        </div>
+      </div>
+      <figure class="hero-media">
+        <video controls playsinline preload="none" poster="./assets/gatekeeper.webp" width="1280" height="720" aria-label="地牢实验室实机演示">
+          <source src="./assets/dungeonlab-demo.mp4?v=60fps" type="video/mp4">
+          <track kind="captions" src="./assets/dungeonlab-demo.vtt?v=60fps" srclang="zh-CN" label="简体中文" default>
+          <a href="./assets/dungeonlab-demo.mp4">打开实机视频</a>
+        </video>
+        <figcaption>地牢实验室 · 实机演示</figcaption>
+      </figure>
+    </section>
+
+    <section class="shell section dungeon" id="dungeon" aria-labelledby="dungeon-title">
+      <div class="section-heading">
+        <div>
+          <p class="label">主打项目 · Unity / C#</p>
+          <h2 id="dungeon-title">地牢实验室</h2>
+        </div>
+        <p>2.5D Roguelite 动作游戏。玩家用近战连击、闪避和技能清房，选择补给或祝福支线，最后击败守门巨像并撤离。</p>
+      </div>
+      <div class="contributions">
+        <article>
+          <h3>角色与战斗</h3>
+          <p>用状态机管理移动、闪避和技能位移。用输入缓冲接住恢复阶段的提前按键，让三段近战连击顺畅衔接。</p>
+        </article>
+        <article>
+          <h3>技能与 Buff</h3>
+          <p>用 ScriptableObject 配置技能和 Buff，独立管理冷却与持续时间。统一处理伤害判定，用对象池复用投射物和特效。</p>
+        </article>
+        <article>
+          <h3>地图与寻路</h3>
+          <p>由种子生成单向路线，每局经过 7–9 个房间。近战敌人用四向 A* 绕障，房门状态改变时更新可通行格。</p>
+        </article>
+      </div>
+      <div class="gallery" aria-label="地牢实验室运行截图">
+        <figure>
+          <a class="gallery-image" href="./assets/combat.webp" aria-label="放大查看战斗房截图">
+            <img src="./assets/combat.webp" width="1280" height="720" loading="lazy" alt="战斗房中的玩家、敌人和攻击预警">
+          </a>
+          <figcaption>战斗房与攻击预警</figcaption>
+        </figure>
+        <figure>
+          <a class="gallery-image" href="./assets/blessings.webp" aria-label="放大查看祝福选择截图">
+            <img src="./assets/blessings.webp" width="1280" height="720" loading="lazy" alt="战斗结束后显示的三选一祝福面板">
+          </a>
+          <figcaption>清房后的祝福三选一</figcaption>
+        </figure>
+        <figure>
+          <a class="gallery-image" href="./assets/boss-fight.webp" aria-label="放大查看首领战截图">
+            <img src="./assets/boss-fight.webp" width="1280" height="720" loading="lazy" alt="守门巨像的首领血条和紫色攻击范围">
+          </a>
+          <figcaption>守门巨像与范围预警</figcaption>
+        </figure>
+      </div>
+      <p class="credits">画面来自项目的 Unity 验收运行。</p>
+    </section>
+
+    <section class="workflow" id="workflow" aria-labelledby="workflow-title">
+      <div class="shell section">
+        <div class="section-heading">
+          <div>
+            <p class="label">AI 协作 · Codex / Unity MCP</p>
+            <h2 id="workflow-title">从玩法需求到可玩的地牢</h2>
+          </div>
+          <p>我给 Codex 定义玩法和验收条件，分阶段实现三段连击、祝福联动、随机分支和首领撤离结算。</p>
+        </div>
+        <div class="case-layout">
+          <div class="case-copy">
+            <dl>
+              <div>
+                <dt>我如何拆解需求</dt>
+                <dd>我把工作拆成战斗、局内成长和切房三个部分，让 Codex 先核对已有的输入、伤害和房间流程，再逐项实现。每项都给出可复现的验收条件，例如第二段收招时提前按下第三击应当接出连段，长按 E 只能选一次门。</dd>
+              </div>
+              <div>
+                <dt>Codex 如何参与实现</dt>
+                <dd>以燃烧流为例，我要求将祝福接到已有伤害结算。Codex 把「第三段近战实际造成伤害后点燃」接到命中结果，再把「击杀已点燃敌人时爆炸」接到死亡事件。首战拿到基础祝福后，玩家可以用额外祝福战换取联动效果，也可以选商店补给，两个分支都能进入后续战斗。</dd>
+              </div>
+              <div>
+                <dt>我如何使用 Unity MCP</dt>
+                <dd>我通过 Codex 调用 Unity MCP 选中编辑器实例，用 <code>manage_scene</code> 确认当前是 <code>ThreeRoomBattle</code>，用 <code>refresh_unity</code> 请求脚本刷新与编译，再用 <code>read_console</code> 筛查地图验收脚本的报错。遇到实例列表为空时，我让 Codex 核对编辑器和客户端的连接模式，统一为 stdio 后重读场景，确认桥接恢复。</dd>
+              </div>
+              <div>
+                <dt>核验结果</dt>
+                <dd>在 Unity 中批量检查了 128 个种子的路线。随后用 Codex 编写 Python 脚本，将种子 <span class="mono">20261106</span> 的配置路线与 Windows 运行日志逐条对照。商店和祝福分支各经过 9 个房间，均击败首领并只结算一次。</dd>
+              </div>
+            </dl>
+          </div>
+          <div class="route-panel">
+            <div class="route-header"><h3>种子 20261106</h3><span class="route-status">日志复核通过</span></div>
+            <div class="route-picker" role="group" aria-label="选择要查看的分支">
+              <button type="button" data-route="shop" aria-pressed="true">商店路线</button>
+              <button type="button" data-route="blessing" aria-pressed="false">祝福路线</button>
+            </div>
+            <noscript><p>祝福路线经过额外祝福战，随后同样进入混合敌人战。</p></noscript>
+            <ol class="route-steps" aria-label="路线顺序">
+              <li>入口</li><li>首战</li><li id="branch-name" class="branch">商店</li><li>混合敌人战</li><li>追加战斗 × 4</li><li>守门巨像</li>
+            </ol>
+            <p class="route-result" id="route-result" aria-live="polite">9 个房间 · 6 场战斗 · 1 次胜利结算</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="shell section projects" id="projects" aria-labelledby="projects-title">
+      <h2 id="projects-title">其他作品</h2>
+      <div class="project-grid">
+        <article class="project-card" aria-labelledby="grid-title">
+          <a class="gallery-image project-image" href="./assets/workshop.webp" aria-label="放大查看方格迷宫截图">
+            <img src="./assets/workshop.webp" width="1467" height="825" loading="lazy" alt="方格迷宫的三角色关卡，桌面棋盘上布置有箱子与机关">
+          </a>
+          <div class="project-copy">
+            <p class="label">网格解谜 · Unity / C#</p>
+            <h3 id="grid-title">方格迷宫</h3>
+            <p>8 个内置关卡由推箱、拉箱、换位、压力板和门组成。撤销使用快照恢复角色、箱子和机关状态，回放用有效输入在独立棋盘上重跑同一套规则。</p>
+            <div class="project-detail">
+              <h4>用 Codex 实现游戏内关卡编辑器</h4>
+              <p>我把任务拆成草稿与存储、绘制交互、试玩接入和回归四步。我让 Codex 先读取现有网格规则与地图生成模块，再接入 JSON 保存、画笔撤销和独立试玩快照，复用同一套玩法。草稿可保存半成品，试玩前校验结构，正式成绩独立保存。</p>
+              <p>62 项数据检查和 103 项 Unity Play Mode 检查通过。我也把重启后加载自制关卡纳入验收，确认正式进度文件一致。</p>
+            </div>
+            <a class="gallery-image text-link" href="./assets/level-editor.webp">查看关卡编辑界面</a>
+          </div>
+        </article>
+        <article class="project-card" aria-labelledby="odyssey-title">
+          <a class="gallery-image project-image" href="./assets/odyssey-game.webp" aria-label="放大查看奥德赛实机截图">
+            <img src="./assets/odyssey-game.webp" width="1440" height="810" loading="lazy" alt="奥德赛 Unity 实机截图，第三人称角色站在糖果主题关卡的平台上">
+          </a>
+          <div class="project-copy">
+            <p class="label">3D 平台跳跃 · Unity / C#</p>
+            <h3 id="odyssey-title">奥德赛</h3>
+            <p>第三人称 3D 平台跳跃项目。角色以镜头朝向为参考移动，能在平台间进行地面冲刺、空中冲刺、滑翔和不同高度的跳跃。</p>
+            <div class="project-detail">
+              <h4>操作手感与镜头</h4>
+              <p>用 SphereCast 检测接地，离开平台后短时间内仍接受跳跃输入。镜头支持跟随与环绕，Animator 根据角色状态切换移动、起跳和下落动作。</p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner"><span>刘鸿鲁 · Unity 游戏开发作品集</span><a href="#top">回到顶部</a></div>
+  </footer>
+
+  <dialog class="lightbox" id="lightbox" aria-labelledby="lightbox-caption">
+    <form method="dialog"><button type="submit" aria-label="关闭图片">关闭</button></form>
+    <figure><img alt=""><figcaption id="lightbox-caption"></figcaption></figure>
+  </dialog>
+</body>
+</html>
