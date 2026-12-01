@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#141513">
-  <meta name="description" content="刘鸿鲁的 Unity 游戏开发作品集，包含地牢实验室、方格迷宫、奥德赛和 Codex 协作案例。">
+  <meta name="description" content="刘鸿鲁的 Unity 游戏开发作品集，展示地牢实验室、方格迷宫和奥德赛的实机画面与功能实现。">
   <title>刘鸿鲁 · 游戏开发作品集</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="./style.css">
@@ -17,7 +17,7 @@
       <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span>刘鸿鲁</a>
       <nav aria-label="主要导航">
         <a href="#dungeon">主打项目</a>
-        <a href="#workflow">AI 协作</a>
+        <a href="#workflow">地牢机制</a>
         <a href="#projects">其他作品</a>
       </nav>
     </div>
@@ -31,7 +31,7 @@
         <p class="intro">刘鸿鲁 · 西安交通大学软件工程</p>
         <div class="hero-actions">
           <a class="button primary" href="#dungeon">看主打项目</a>
-          <a class="button secondary" href="#workflow">看 AI 协作</a>
+          <a class="button secondary" href="#workflow">看地牢机制</a>
         </div>
       </div>
       <figure class="hero-media">
@@ -93,29 +93,24 @@
       <div class="shell section">
         <div class="section-heading">
           <div>
-            <p class="label">AI 协作 · Codex / Unity MCP</p>
-            <h2 id="workflow-title">从玩法需求到可玩的地牢</h2>
+            <h2 id="workflow-title">地牢机制与验证</h2>
           </div>
-          <p>我给 Codex 定义玩法和验收条件，分阶段实现三段连击、祝福联动、随机分支和首领撤离结算。</p>
+          <p>实现三段连击、祝福联动和房间切换，玩家可选择商店或额外祝福战，最终击败首领并撤离。</p>
         </div>
         <div class="case-layout">
           <div class="case-copy">
             <dl>
               <div>
-                <dt>我如何拆解需求</dt>
-                <dd>我把工作拆成战斗、局内成长和切房三个部分，让 Codex 先核对已有的输入、伤害和房间流程，再逐项实现。每项都给出可复现的验收条件，例如第二段收招时提前按下第三击应当接出连段，长按 E 只能选一次门。</dd>
+                <dt>连击输入与房间切换</dt>
+                <dd>用输入缓冲记录第二段收招时提前按下的第三击，在接段窗口开启后执行。按 E 选门后锁定交互，避免长按按键重复触发切房。</dd>
               </div>
               <div>
-                <dt>Codex 如何参与实现</dt>
-                <dd>以燃烧流为例，我要求将祝福接到已有伤害结算。Codex 把「第三段近战实际造成伤害后点燃」接到命中结果，再把「击杀已点燃敌人时爆炸」接到死亡事件。首战拿到基础祝福后，玩家可以用额外祝福战换取联动效果，也可以选商店补给，两个分支都能进入后续战斗。</dd>
-              </div>
-              <div>
-                <dt>我如何使用 Unity MCP</dt>
-                <dd>我通过 Codex 调用 Unity MCP 选中编辑器实例，用 <code>manage_scene</code> 确认当前是 <code>ThreeRoomBattle</code>，用 <code>refresh_unity</code> 请求脚本刷新与编译，再用 <code>read_console</code> 筛查地图验收脚本的报错。遇到实例列表为空时，我让 Codex 核对编辑器和客户端的连接模式，统一为 stdio 后重读场景，确认桥接恢复。</dd>
+                <dt>燃烧祝福联动</dt>
+                <dd>第三段近战实际造成伤害后，通过命中结果给敌人施加燃烧。已点燃的敌人死亡时，通过死亡事件触发爆炸。首战获取基础祝福后，玩家可选择额外祝福战解锁联动，或前往商店补给。两条路线在后续战斗前汇合。</dd>
               </div>
               <div>
                 <dt>核验结果</dt>
-                <dd>在 Unity 中批量检查了 128 个种子的路线。随后用 Codex 编写 Python 脚本，将种子 <span class="mono">20261106</span> 的配置路线与 Windows 运行日志逐条对照。商店和祝福分支各经过 9 个房间，均击败首领并只结算一次。</dd>
+                <dd>在 Unity 中批量检查了 128 个种子的路线。用 Python 脚本将种子 <span class="mono">20261106</span> 的路线配置与 Windows 运行日志逐条对照。商店和祝福分支各经过 9 个房间，均击败首领并只结算一次。</dd>
               </div>
             </dl>
           </div>
@@ -147,8 +142,8 @@
             <h3 id="grid-title">方格迷宫</h3>
             <p>8 个内置关卡由推箱、拉箱、换位、压力板和门组成。撤销使用快照恢复角色、箱子和机关状态，回放用有效输入在独立棋盘上重跑同一套规则。</p>
             <div class="project-detail">
-              <h4>用 Codex 实现游戏内关卡编辑器</h4>
-              <p>我把任务拆成草稿与存储、绘制交互、试玩接入和回归四步。我让 Codex 先读取现有网格规则与地图生成模块，再接入 JSON 保存、画笔撤销和独立试玩快照，复用同一套玩法。草稿可保存半成品，试玩前校验结构，正式成绩独立保存。</p>
+              <h4>游戏内关卡编辑器</h4>
+              <p>玩家可用画笔布置角色、箱子和机关，按笔画撤销编辑，并将未完成的关卡草稿保存为 JSON。试玩前校验地图结构，再根据独立快照生成棋盘，复用原有网格规则。试玩移动不写回草稿，也不影响正式进度。</p>
               <p>62 项数据检查和 103 项 Unity Play Mode 检查通过。我也把重启后加载自制关卡纳入验收，确认正式进度文件一致。</p>
             </div>
             <a class="gallery-image text-link" href="./assets/level-editor.webp">查看关卡编辑界面</a>
