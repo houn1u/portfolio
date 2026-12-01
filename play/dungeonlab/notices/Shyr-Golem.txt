@@ -1,0 +1,7 @@
+Stan - The Golem by Shyr
+https://shyr.itch.io/stan-the-golem
+
+Creative Commons Zero (CC0) 1.0 Universal
+https://creativecommons.org/publicdomain/zero/1.0/
+
+DungeonLab extracts and resizes the original color maps and authors additional motions on the original rig.

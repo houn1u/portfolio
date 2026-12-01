@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="在浏览器中试玩 Unity 动作游戏《地牢实验室》。">
+  <title>地牢实验室 · 网页试玩</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="./play.css">
+  <script src="./runtime-config.js" defer></script>
+  <script src="./play.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="../../#dungeon"><span class="brand-mark" aria-hidden="true"></span>刘鸿鲁 · 作品集</a>
+      <nav aria-label="试玩导航"><a href="../../#dungeon">查看项目</a></nav>
+    </div>
+  </header>
+  <main class="shell play-page">
+    <div class="play-heading">
+      <div>
+        <p class="label">Unity 网页试玩</p>
+        <h1>地牢实验室</h1>
+      </div>
+      <button type="button" class="button secondary" id="fullscreen" hidden>全屏</button>
+    </div>
+    <p class="play-note" id="keyboard-note" hidden>本试玩需要键盘和鼠标。建议在电脑浏览器中打开。</p>
+    <div class="game-frame">
+      <canvas id="game" width="1280" height="720" tabindex="0" aria-label="地牢实验室游戏画布" hidden></canvas>
+      <div class="game-overlay" id="loading-panel">
+        <button class="button primary" type="button" id="launch" disabled>加载游戏</button>
+        <progress id="progress" max="1" value="0" aria-label="游戏加载进度" hidden></progress>
+        <p id="game-status" role="status">点击后下载游戏文件。</p>
+      </div>
+    </div>
+    <ul class="controls" aria-label="游戏操作说明">
+      <li><kbd>WASD</kbd> 移动</li>
+      <li><kbd>鼠标左键</kbd> 攻击</li>
+      <li><kbd>空格</kbd> 闪避</li>
+      <li><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> 技能</li>
+      <li><kbd>E</kbd> 交互</li>
+      <li><kbd>B</kbd> 背包</li>
+      <li><kbd>Esc</kbd> 暂停</li>
+    </ul>
+    <details class="game-notices">
+      <summary>第三方素材许可证</summary>
+      <ul>
+        <li><a href="./notices/Font-OFL.txt">游戏字体</a></li>
+        <li><a href="./notices/Shyr-Golem.txt">Shyr Golem</a></li>
+        <li>KayKit <a href="./notices/KayKit-Adventurers.txt">Adventurers</a>、<a href="./notices/KayKit-Skeletons.txt">Skeletons</a>、<a href="./notices/KayKit-Animations.txt">Animations</a></li>
+      </ul>
+    </details>
+    <noscript><p class="play-note">启用 JavaScript 后即可试玩。</p></noscript>
+  </main>
+</body>
+</html>
